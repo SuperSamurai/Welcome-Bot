@@ -5,7 +5,7 @@ A serverless Slack bot built with TypeScript and the Bolt for JavaScript framewo
 ## Live Demo
 
 Test the bot in action in our Slack channel:
-👉 **[Try the Welcome Bot in Slack](YOUR_SLACK_CHANNEL_LINK)**
+👉 **[Try the Welcome Bot in Slack](https://hackclub.enterprise.slack.com/archives/C0CTVKXCM29)**
 
 ## What It Does
 
