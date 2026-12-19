@@ -2,8 +2,8 @@ import { App, subtype } from "@slack/bolt";
 import { VercelReceiver } from "@vercel/slack-bolt";
 import "dotenv/config";
 
-const receiver = new VercelReceiver({
-});
+const receiver = new VercelReceiver();
+
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
   signingSecret: process.env.SLACK_SIGNING_SECRET!,
@@ -35,7 +35,7 @@ app.message(":wave:", async ({ message, say }) => {
 
 // 3. Reply to greetings using RegExp (case-insensitive)
 app.message(/^(hi|hello|hey)\b/i, async ({ context, say }) => {
-  const greeting = context.matches[0];
+  const greeting = context.matches?.[0] ?? "Hey";
   await say(`${greeting}, how are you?`);
 });
 
@@ -52,7 +52,10 @@ app.message(subtype("message_changed"), async ({ event, logger }) => {
   }
 });
 
-(async () => {
-  await app.start(process.env.PORT || 3000);
-  console.log("The bot is running!");
-})();
+export default async function handler(
+  request: any,
+  response: any
+): Promise<void> {
+  await app.init();
+  await receiver.start(request, response);
+}
