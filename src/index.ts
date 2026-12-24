@@ -52,10 +52,4 @@ app.message(subtype("message_changed"), async ({ event, logger }) => {
   }
 });
 
-export default async function handler(
-  request: any,
-  response: any
-): Promise<void> {
-  await app.init();
-  await receiver.start(request, response);
-}
+export default { fetch: receiver.fetch };
