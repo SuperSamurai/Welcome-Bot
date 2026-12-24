@@ -1,14 +1,9 @@
 import { App, subtype } from "@slack/bolt";
-import { VercelReceiver } from "@vercel/slack-bolt";
 import "dotenv/config";
-
-const receiver = new VercelReceiver();
 
 const app = new App({
   token: process.env.SLACK_BOT_TOKEN!,
   signingSecret: process.env.SLACK_SIGNING_SECRET!,
-  receiver,
-  deferInitialization: true,
 });
 
 // 1. Welcome new members when they join the target channel
@@ -52,4 +47,7 @@ app.message(subtype("message_changed"), async ({ event, logger }) => {
   }
 });
 
-export default { fetch: receiver.fetch };
+(async () => {
+  await app.start(process.env.PORT || 3000);
+  app.logger.info("Welcome Bot is running!");
+})();
